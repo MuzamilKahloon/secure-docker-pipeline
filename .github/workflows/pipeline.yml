@@ -12,7 +12,7 @@ jobs:
   build-and-scan:
     runs-on: ubuntu-latest
     steps:
-            - name: Get code
+      - name: Get code
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -30,11 +30,9 @@ jobs:
           curl --fail http://localhost:5000/health
 
       - name: Scan image
-        # v0.35.0, commit SHA par pinned
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           image-ref: myapp:${{ github.sha }}
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
-
