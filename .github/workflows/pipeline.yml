@@ -12,8 +12,13 @@ jobs:
   build-and-scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Get code
+            - name: Get code
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact -v
 
       - name: Build image
         run: docker build -t myapp:${{ github.sha }} .
