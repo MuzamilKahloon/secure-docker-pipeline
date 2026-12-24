@@ -1,5 +1,5 @@
 FROM python:3.13-slim
-RUN apt-get update && apt-get upgrade -y
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
